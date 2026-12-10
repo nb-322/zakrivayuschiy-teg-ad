@@ -1,16 +1,180 @@
-/* Здесь вы напишете основную часть стилей страницы.
-
-Будьте внимательны! Для корректной работы скриптов на этом сайте нужно, чтобы в HTML некоторые классы были названы особым образом:
-✦ like-icon — для svg-иконки анимированного сердца
-✦ card__like-button — для кнопки Like рядом с иконкой
-✦ card__icon-button — для кнопки, оборачивающей иконку
-✦ card__icon-button — для кнопки, оборачивающей иконку
-✦ is-liked — для обозначения состояния лайкнутой иконки в виде сердца
-✦ button__text — для обозначения текстового элемента внутри кнопки
-
-*/
-
 .page {
   min-inline-size: 320px;
-  min-block-size: 100dvb;
+  min-block-size: 100dvh;
+  padding: 40px 20px 80px;
+  color: var(--text-color);
+  font-family: var(--font-main);
+  background-color: var(--bg-color);
+}
+
+.header {
+  max-inline-size: 1000px;
+  margin: 0 auto 40px;
+}
+
+.header__title {
+  font-size: clamp(2rem, 6vw, 4.5rem);
+  font-variation-settings: var(--wght);
+  line-height: 1;
+  text-transform: uppercase;
+}
+
+.header__subtitle {
+  margin-top: 10px;
+  color: var(--accent-color);
+  font-family: var(--font-accent);
+  font-size: 0.75rem;
+}
+
+.content {
+  display: grid;
+  gap: 30px;
+  max-inline-size: 1000px;
+  margin: 0 auto;
+}
+
+.card {
+  padding: 20px;
+  border: 2px solid var(--border-color);
+  background-color: var(--card-bg-color);
+}
+
+.card__title {
+  margin-bottom: 15px;
+  color: var(--accent-color);
+  font-size: 1.6rem;
+  font-variation-settings: var(--wght);
+}
+
+.card__image {
+  display: block;
+  inline-size: 100%;
+  block-size: 260px;
+  object-fit: cover;
+}
+
+.card:nth-child(1) .card__image {
+  filter: grayscale(1);
+}
+
+.card:nth-child(2) .card__image {
+  filter: sepia(1);
+}
+
+.card:nth-child(3) .card__image {
+  filter: blur(2px);
+}
+
+.card:nth-child(4) .card__image {
+  filter: brightness(0.7);
+}
+
+.card:nth-child(5) .card__image {
+  filter: contrast(1.5);
+}
+
+.card:nth-child(6) .card__image {
+  filter: hue-rotate(90deg) saturate(2);
+}
+
+.card:nth-child(7) .card__image {
+  filter: invert(1);
+}
+
+.card:nth-child(8) .card__image {
+  filter: opacity(0.6);
+}
+
+.card__text {
+  margin: 15px 0;
+  font-size: 1rem;
+  line-height: 1.5;
+}
+
+.card__buttons {
+  display: flex;
+  align-items: center;
+  justify-content: flex-end;
+  gap: 10px;
+}
+
+.card__icon-button {
+  padding: 0;
+  border: none;
+  background-color: transparent;
+  cursor: pointer;
+}
+
+.like-icon {
+  inline-size: 34px;
+  block-size: 34px;
+  fill: transparent;
+  stroke: var(--border-color);
+  stroke-width: 2;
+  transition: fill 0.3s ease, stroke 0.3s ease;
+}
+
+.like-icon.is-liked {
+  fill: var(--accent-color);
+  stroke: var(--accent-color);
+}
+
+.card__like-button {
+  padding: 8px 18px;
+  border: 2px solid var(--border-color);
+  color: var(--text-color);
+  font-size: 0.875rem;
+  text-transform: uppercase;
+  background-color: transparent;
+  cursor: pointer;
+  transition: color 0.3s ease, background-color 0.3s ease;
+}
+
+.card__like-button:hover {
+  color: var(--bg-color);
+  background-color: var(--accent-color);
+}
+
+.save-button {
+  justify-self: center;
+  padding: 14px 28px;
+  border: 2px solid var(--accent-color);
+  color: var(--text-color);
+  font-family: var(--font-accent);
+  font-size: 0.75rem;
+  background-color: transparent;
+  cursor: pointer;
+  transition: color 0.3s ease, border-color 0.3s ease;
+}
+
+.modal {
+  max-inline-size: 340px;
+  padding: 24px;
+  border: 2px solid var(--accent-color);
+  color: var(--text-color);
+  background-color: var(--card-bg-color);
+}
+
+.modal::backdrop {
+  background-color: rgb(0 0 0 / 70%);
+}
+
+.modal__text {
+  margin-bottom: 20px;
+  line-height: 1.4;
+}
+
+.modal__close {
+  padding: 8px 20px;
+  border: 2px solid var(--border-color);
+  color: var(--text-color);
+  background-color: transparent;
+  cursor: pointer;
+}
+
+@supports (-webkit-text-stroke: 1px var(--accent-color)) {
+  .header__title {
+    color: transparent;
+    -webkit-text-stroke: 1px var(--accent-color);
+  }
 }

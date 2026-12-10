@@ -39,3 +39,10 @@ function setButtonText(heart, button) {
     );
   }
 }
+
+const saveButton = document.querySelector('.save-button');
+const modal = document.querySelector('.modal');
+const modalClose = document.querySelector('.modal__close');
+
+saveButton.onclick = () => modal.showModal();
+modalClose.onclick = () => modal.close();
